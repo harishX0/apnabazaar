@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact Us | ApnaBazaar</title>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    
+    <main class="container" style="padding: 60px 0;">
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 40px;">
+            <div style="background: var(--card-bg); padding: 40px; border-radius: 8px; box-shadow: var(--shadow);">
+                <h2 style="margin-bottom: 25px;">Get in Touch</h2>
+                <form onsubmit="event.preventDefault(); showToast('Message sent! We will contact you soon.'); this.reset();">
+                    <div style="margin-bottom: 15px;">
+                        <label style="display: block; margin-bottom: 5px;">Full Name</label>
+                        <input type="text" required style="width: 100%; padding: 10px; border: 1px solid var(--border-color); border-radius: 4px; background: var(--bg-color); color: var(--text-color);">
+                    </div>
+                    <div style="margin-bottom: 15px;">
+                        <label style="display: block; margin-bottom: 5px;">Email ID</label>
+                        <input type="email" required style="width: 100%; padding: 10px; border: 1px solid var(--border-color); border-radius: 4px; background: var(--bg-color); color: var(--text-color);">
+                    </div>
+                    <div style="margin-bottom: 15px;">
+                        <label style="display: block; margin-bottom: 5px;">Subject</label>
+                        <input type="text" required style="width: 100%; padding: 10px; border: 1px solid var(--border-color); border-radius: 4px; background: var(--bg-color); color: var(--text-color);">
+                    </div>
+                    <div style="margin-bottom: 20px;">
+                        <label style="display: block; margin-bottom: 5px;">Message</label>
+                        <textarea required rows="5" style="width: 100%; padding: 10px; border: 1px solid var(--border-color); border-radius: 4px; background: var(--bg-color); color: var(--text-color);"></textarea>
+                    </div>
+                    <button class="btn btn-primary" style="padding: 12px 30px;">Send Message</button>
+                </form>
+            </div>
+            
+            <div style="padding: 20px;">
+                <h2 style="margin-bottom: 25px;">Contact Information</h2>
+                <div style="margin-bottom: 30px;">
+                    <h4 style="color: var(--primary-color); margin-bottom: 5px;">📍 Our Office</h4>
+                    <p>ApnaBazaar Tower, 4th Floor,<br>Cyber Hub, Gurugram, Haryana - 122002</p>
+                </div>
+                <div style="margin-bottom: 30px;">
+                    <h4 style="color: var(--primary-color); margin-bottom: 5px;">📞 Phone</h4>
+                    <p>+91 1800-123-4567 (Toll Free)</p>
+                </div>
+                <div style="margin-bottom: 30px;">
+                    <h4 style="color: var(--primary-color); margin-bottom: 5px;">✉️ Email</h4>
+                    <p>support@apnabazaar.in</p>
+                </div>
+                <div>
+                    <h4 style="color: var(--primary-color); margin-bottom: 5px;">⏰ Support Hours</h4>
+                    <p>Monday - Sunday<br>09:00 AM - 09:00 PM</p>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script src="js/main.js"></script>
+</body>
+</html>

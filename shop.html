@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shop | ApnaBazaar</title>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    
+    <main class="container" style="display: grid; grid-template-columns: 250px 1fr; gap: 30px; padding-top: 30px;">
+        <!-- Filters Sidebar -->
+        <aside style="background: var(--card-bg); padding: 20px; border-radius: 8px; box-shadow: var(--shadow); height: fit-content;">
+            <h3 style="margin-bottom: 20px; border-bottom: 1px solid var(--border-color); padding-bottom: 10px;">Filters</h3>
+            
+            <div style="margin-bottom: 20px;">
+                <h4 style="margin-bottom: 10px; font-size: 0.9rem;">CATEGORY</h4>
+                <div id="category-filters">
+                    <!-- Dynamic categories -->
+                </div>
+            </div>
+
+            <div style="margin-bottom: 20px;">
+                <h4 style="margin-bottom: 10px; font-size: 0.9rem;">PRICE RANGE</h4>
+                <select id="price-filter" style="width: 100%; padding: 8px; border-radius: 4px; border: 1px solid var(--border-color); background: var(--bg-color); color: var(--text-color);">
+                    <option value="all">All Prices</option>
+                    <option value="0-5000">Under ₹5,000</option>
+                    <option value="5000-20000">₹5,000 - ₹20,000</option>
+                    <option value="20000-50000">₹20,000 - ₹50,000</option>
+                    <option value="50000+">Over ₹50,000</option>
+                </select>
+            </div>
+
+            <div>
+                <h4 style="margin-bottom: 10px; font-size: 0.9rem;">SORT BY</h4>
+                <select id="sort-filter" style="width: 100%; padding: 8px; border-radius: 4px; border: 1px solid var(--border-color); background: var(--bg-color); color: var(--text-color);">
+                    <option value="relevance">Relevance</option>
+                    <option value="price-low">Price: Low to High</option>
+                    <option value="price-high">Price: High to Low</option>
+                    <option value="rating">Newest First</option>
+                </select>
+            </div>
+        </aside>
+
+        <!-- Product Grid -->
+        <section>
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;">
+                <h2 id="results-title">All Products</h2>
+                <span id="results-count" style="color: var(--text-muted); font-size: 0.9rem;">Showing 0 products</span>
+            </div>
+            
+            <div id="shop-grid" style="display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 20px;">
+                <!-- Products will be injected here -->
+            </div>
+        </section>
+    </main>
+
+    <script src="js/products.js"></script>
+    <script src="js/main.js"></script>
+    <script src="js/cart.js"></script>
+    <script src="js/wishlist.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const grid = document.getElementById('shop-grid');
+            const categoryFilters = document.getElementById('category-filters');
+            const priceFilter = document.getElementById('price-filter');
+            const sortFilter = document.getElementById('sort-filter');
+            const countLabel = document.getElementById('results-count');
+
+            // 1. Initialize Category Filters
+            const categories = [...new Set(products.map(p => p.category))];
+            categoryFilters.innerHTML = `
+                <div style="margin-bottom: 5px;">
+                    <input type="checkbox" id="cat-all" value="all" checked onchange="filterProducts()">
+                    <label for="cat-all">All Categories</label>
+                </div>
+            ` + categories.map(cat => `
+                <div style="margin-bottom: 5px;">
+                    <input type="checkbox" class="cat-checkbox" id="cat-${cat}" value="${cat}" onchange="filterProducts()">
+                    <label for="cat-${cat}">${cat}</label>
+                </div>
+            `).join('');
+
+            // 2. Filter & Render Function
+            window.filterProducts = function() {
+                let filtered = [...products];
+
+                // Category Filter
+                const selectedCats = Array.from(document.querySelectorAll('.cat-checkbox:checked')).map(cb => cb.value);
+                if (selectedCats.length > 0) {
+                    filtered = filtered.filter(p => selectedCats.includes(p.category));
+                    document.getElementById('cat-all').checked = false;
+                } else {
+                    document.getElementById('cat-all').checked = true;
+                }
+
+                // Price Filter
+                const priceVal = priceFilter.value;
+                if (priceVal !== 'all') {
+                    if (priceVal === '50000+') {
+                        filtered = filtered.filter(p => p.price >= 50000);
+                    } else {
+                        const [min, max] = priceVal.split('-').map(Number);
+                        filtered = filtered.filter(p => p.price >= min && p.price <= max);
+                    }
+                }
+
+                // Sort Filter
+                const sortVal = sortFilter.value;
+                if (sortVal === 'price-low') filtered.sort((a, b) => a.price - b.price);
+                if (sortVal === 'price-high') filtered.sort((a, b) => b.price - a.price);
+                if (sortVal === 'rating') filtered.sort((a, b) => b.rating - a.rating);
+
+                renderGrid(filtered);
+            };
+
+            function renderGrid(items) {
+                grid.innerHTML = '';
+                countLabel.innerText = `Showing ${items.length} products`;
+                
+                if (items.length === 0) {
+                    grid.innerHTML = '<p style="grid-column: 1/-1; text-align: center; padding: 40px;">No products found matching your criteria.</p>';
+                    return;
+                }
+
+                items.forEach(product => {
+                    const card = `
+                        <div class="product-card" style="background: var(--card-bg); border: 1px solid var(--border-color); border-radius: 8px; padding: 15px; position: relative;">
+                            <button onclick="toggleWishlist(${product.id})" style="position: absolute; top: 10px; right: 10px; background: white; border-radius: 50%; width: 30px; height: 30px; border: 1px solid var(--border-color); cursor: pointer; z-index: 5;">❤️</button>
+                            <div onclick="location.href='product.html?id=${product.id}'" style="cursor: pointer;">
+                                <img src="${product.image}" alt="${product.name}" style="width: 100%; height: 200px; object-fit: contain;">
+                                <h3 style="font-size: 1rem; margin: 10px 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">${product.name}</h3>
+                                <div style="display: flex; align-items: center; gap: 8px; margin-bottom: 10px;">
+                                    <span style="font-weight: bold; font-size: 1.1rem;">₹${product.price.toLocaleString('en-IN')}</span>
+                                    <span style="text-decoration: line-through; color: var(--text-muted); font-size: 0.8rem;">₹${product.originalPrice.toLocaleString('en-IN')}</span>
+                                </div>
+                                <div style="margin-bottom: 15px;">
+                                    <span style="background: var(--success); color: white; padding: 2px 6px; border-radius: 4px; font-size: 0.8rem;">${product.rating} ★</span>
+                                </div>
+                            </div>
+                            <button class="btn btn-primary" style="width: 100%;" onclick="addToCart(${product.id})">Add to Cart</button>
+                        </div>
+                    `;
+                    grid.innerHTML += card;
+                });
+            }
+
+            // Initial render
+            filterProducts();
+
+            // Listen for changes
+            priceFilter.addEventListener('change', filterProducts);
+            sortFilter.addEventListener('change', filterProducts);
+        });
+    </script>
+</body>
+</html>

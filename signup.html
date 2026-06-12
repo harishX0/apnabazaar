@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sign Up | ApnaBazaar</title>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    
+    <main class="container" style="display: flex; justify-content: center; align-items: center; min-height: 80vh; padding-top: 40px;">
+        <div style="background: var(--card-bg); width: 100%; max-width: 450px; padding: 40px; border-radius: 8px; box-shadow: var(--shadow);">
+            <h2 style="text-align: center; margin-bottom: 30px;">Create Account</h2>
+            <form onsubmit="event.preventDefault(); showToast('Account Created Successfully!'); location.href='login.html';">
+                <div style="margin-bottom: 15px;">
+                    <label style="display: block; margin-bottom: 5px; font-weight: 500;">Full Name</label>
+                    <input type="text" required style="width: 100%; padding: 10px; border: 1px solid var(--border-color); border-radius: 4px; background: var(--bg-color); color: var(--text-color);">
+                </div>
+                <div style="margin-bottom: 15px;">
+                    <label style="display: block; margin-bottom: 5px; font-weight: 500;">Mobile Number</label>
+                    <input type="tel" required style="width: 100%; padding: 10px; border: 1px solid var(--border-color); border-radius: 4px; background: var(--bg-color); color: var(--text-color);">
+                </div>
+                <div style="margin-bottom: 15px;">
+                    <label style="display: block; margin-bottom: 5px; font-weight: 500;">Email ID</label>
+                    <input type="email" required style="width: 100%; padding: 10px; border: 1px solid var(--border-color); border-radius: 4px; background: var(--bg-color); color: var(--text-color);">
+                </div>
+                <div style="margin-bottom: 20px;">
+                    <label style="display: block; margin-bottom: 5px; font-weight: 500;">Password</label>
+                    <input type="password" required style="width: 100%; padding: 10px; border: 1px solid var(--border-color); border-radius: 4px; background: var(--bg-color); color: var(--text-color);">
+                </div>
+                <p style="font-size: 0.8rem; color: var(--text-muted); margin-bottom: 20px;">
+                    By continuing, you agree to ApnaBazaar's <a href="#" style="color: var(--primary-color);">Terms of Use</a> and <a href="#" style="color: var(--primary-color);">Privacy Policy</a>.
+                </p>
+                <button class="btn btn-secondary" style="width: 100%; padding: 12px; font-weight: bold; margin-bottom: 20px;">Continue</button>
+                <div style="text-align: center; font-size: 0.9rem;">
+                    Already have an account? <a href="login.html" style="color: var(--primary-color); font-weight: bold;">Login</a>
+                </div>
+            </form>
+        </div>
+    </main>
+
+    <script src="js/main.js"></script>
+</body>
+</html>

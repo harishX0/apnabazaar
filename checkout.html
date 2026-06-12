@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Checkout | ApnaBazaar</title>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+    <style>
+        .form-group { margin-bottom: 15px; }
+        .form-group label { display: block; margin-bottom: 5px; font-weight: 500; font-size: 0.9rem; }
+        .form-group input, .form-group select { width: 100%; padding: 10px; border: 1px solid var(--border-color); border-radius: 4px; background: var(--bg-color); color: var(--text-color); }
+        .payment-method { border: 1px solid var(--border-color); padding: 15px; border-radius: 4px; margin-bottom: 10px; display: flex; align-items: center; gap: 10px; cursor: pointer; }
+        .payment-method input { width: auto; }
+    </style>
+</head>
+<body>
+    
+    <main class="container" style="padding-top: 40px;">
+        <div style="display: grid; grid-template-columns: 1fr 350px; gap: 30px;">
+            
+            <section>
+                <!-- Delivery Address -->
+                <div style="background: var(--card-bg); padding: 25px; border-radius: 8px; box-shadow: var(--shadow); margin-bottom: 20px;">
+                    <h2 style="margin-bottom: 20px; font-size: 1.2rem; color: var(--primary-color);">DELIVERY ADDRESS</h2>
+                    <form id="checkout-form">
+                        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px;">
+                            <div class="form-group">
+                                <label>Full Name</label>
+                                <input type="text" required placeholder="Enter Name">
+                            </div>
+                            <div class="form-group">
+                                <label>Mobile Number</label>
+                                <input type="tel" required placeholder="10-digit mobile number">
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label>Address (House No, Building, Street, Area)</label>
+                            <input type="text" required placeholder="Enter Address">
+                        </div>
+                        <div style="display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 20px;">
+                            <div class="form-group">
+                                <label>Pincode</label>
+                                <input type="text" required placeholder="6-digit Pincode">
+                            </div>
+                            <div class="form-group">
+                                <label>Locality</label>
+                                <input type="text" required placeholder="Locality">
+                            </div>
+                            <div class="form-group">
+                                <label>City/District/Town</label>
+                                <input type="text" required placeholder="City/District/Town">
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label>State</label>
+                            <select id="indian-states" required>
+                                <option value="">Select State</option>
+                                <option>Delhi</option>
+                                <option>Maharashtra</option>
+                                <option>Karnataka</option>
+                                <option>Gujarat</option>
+                                <option>Tamil Nadu</option>
+                                <option>Uttar Pradesh</option>
+                                <option>Rajasthan</option>
+                                <option>Punjab</option>
+                                <option>West Bengal</option>
+                                <option>Kerala</option>
+                                <option>Telangana</option>
+                            </select>
+                        </div>
+                    </form>
+                </div>
+
+                <!-- Payment Options -->
+                <div style="background: var(--card-bg); padding: 25px; border-radius: 8px; box-shadow: var(--shadow);">
+                    <h2 style="margin-bottom: 20px; font-size: 1.2rem; color: var(--primary-color);">PAYMENT OPTIONS</h2>
+                    <div class="payment-method">
+                        <input type="radio" name="payment" id="upi" checked>
+                        <label for="upi">UPI (PhonePe, Google Pay, Paytm)</label>
+                    </div>
+                    <div class="payment-method">
+                        <input type="radio" name="payment" id="card">
+                        <label for="card">Credit / Debit / ATM Card</label>
+                    </div>
+                    <div class="payment-method">
+                        <input type="radio" name="payment" id="cod">
+                        <label for="cod">Cash on Delivery</label>
+                    </div>
+                </div>
+
+                <button class="btn btn-secondary" style="margin-top: 20px; padding: 15px 40px; font-weight: bold; font-size: 1.1rem;" onclick="processOrder()">CONFIRM ORDER</button>
+            </section>
+
+            <!-- Order Summary -->
+            <aside style="background: var(--card-bg); padding: 20px; border-radius: 8px; box-shadow: var(--shadow); height: fit-content;">
+                <h3 style="color: var(--text-muted); font-size: 1rem; border-bottom: 1px solid var(--border-color); padding-bottom: 15px; margin-bottom: 15px;">ORDER SUMMARY</h3>
+                <div id="order-items" style="margin-bottom: 20px; max-height: 300px; overflow-y: auto;">
+                    <!-- JS -->
+                </div>
+                <div id="order-summary-totals">
+                    <!-- JS -->
+                </div>
+            </aside>
+        </div>
+    </main>
+
+    <script src="js/products.js"></script>
+    <script src="js/main.js"></script>
+    <script src="js/cart.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const cart = getCart();
+            if (cart.length === 0) {
+                location.href = 'index.html';
+                return;
+            }
+
+            const itemsContainer = document.getElementById('order-items');
+            const totalsContainer = document.getElementById('order-summary-totals');
+
+            itemsContainer.innerHTML = cart.map(item => `
+                <div style="display: flex; gap: 10px; margin-bottom: 10px; font-size: 0.9rem;">
+                    <img src="${item.image}" style="width: 40px; height: 40px; object-fit: contain;">
+                    <div style="flex-grow: 1;">
+                        <div style="white-space: nowrap; overflow: hidden; text-overflow: ellipsis; width: 180px;">${item.name}</div>
+                        <div style="color: var(--text-muted);">Qty: ${item.quantity}</div>
+                    </div>
+                    <div style="font-weight: bold;">₹${(item.price * item.quantity).toLocaleString('en-IN')}</div>
+                </div>
+            `).join('');
+
+            const totalPrice = cart.reduce((acc, item) => acc + (item.price * item.quantity), 0);
+            const delivery = totalPrice > 500 ? 0 : 40;
+            const final = totalPrice + delivery;
+
+            totalsContainer.innerHTML = `
+                <div style="display: flex; justify-content: space-between; margin-bottom: 10px;">
+                    <span>Price (${cart.length} items)</span>
+                    <span>₹${totalPrice.toLocaleString('en-IN')}</span>
+                </div>
+                <div style="display: flex; justify-content: space-between; margin-bottom: 10px;">
+                    <span>Delivery Charges</span>
+                    <span style="color: var(--success);">${delivery === 0 ? 'FREE' : '₹40'}</span>
+                </div>
+                <div style="display: flex; justify-content: space-between; border-top: 1px solid var(--border-color); padding-top: 15px; font-weight: bold; font-size: 1.1rem;">
+                    <span>Amount Payable</span>
+                    <span>₹${final.toLocaleString('en-IN')}</span>
+                </div>
+            `;
+        });
+
+        function processOrder() {
+            const form = document.getElementById('checkout-form');
+            if (!form.checkValidity()) {
+                form.reportValidity();
+                return;
+            }
+
+            // Mock order processing
+            localStorage.removeItem('cart');
+            updateCartCount();
+            
+            document.querySelector('main').innerHTML = `
+                <div style="text-align: center; padding: 100px 20px;">
+                    <div style="font-size: 4rem; color: var(--success); margin-bottom: 20px;">🎉</div>
+                    <h1 style="margin-bottom: 10px;">Order Placed Successfully!</h1>
+                    <p style="color: var(--text-muted); margin-bottom: 30px;">Thank you for shopping with ApnaBazaar. Your order ID is #AB-${Math.floor(Math.random() * 900000 + 100000)}</p>
+                    <a href="index.html" class="btn btn-primary">Continue Shopping</a>
+                </div>
+            `;
+            showToast("Order placed successfully!", "success");
+        }
+    </script>
+</body>
+</html>

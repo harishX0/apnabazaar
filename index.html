@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ApnaBazaar | India's Professional E-commerce Store</title>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <!-- CSS -->
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    
+    <main>
+        <!-- Home Slider -->
+        <div class="slider-container">
+            <div class="slider" id="main-slider">
+                <div class="slide" style="background-image: url('images/hero1.jpg');">
+                    <div class="slide-content">
+                        <span style="background: var(--accent-color); color: #000; padding: 5px 15px; border-radius: 20px; font-weight: bold; margin-bottom: 20px; display: inline-block;">BIGGEST OFFER EVER</span>
+                        <h1>Grand Indian Sale</h1>
+                        <p>Up to 80% Off on Top Indian Brands</p>
+                        <div>
+                            <a href="shop.html" class="btn btn-accent" style="padding: 15px 40px; border-radius: 50px; font-weight: bold;">SHOP NOW</a>
+                        </div>
+                    </div>
+                </div>
+                <div class="slide" style="background-image: url('images/hero2.jpg');">
+                    <div class="slide-content">
+                        <span style="background: var(--secondary-color); color: #fff; padding: 5px 15px; border-radius: 20px; font-weight: bold; margin-bottom: 20px; display: inline-block;">NEW ARRIVALS</span>
+                        <h1>Fashion Carnival</h1>
+                        <p>Ethnic Wear & Premium Footwear</p>
+                        <div>
+                            <a href="shop.html?category=Shoes" class="btn btn-secondary" style="padding: 15px 40px; border-radius: 50px; font-weight: bold;">EXPLORE FASHION</a>
+                        </div>
+                    </div>
+                </div>
+                <div class="slide" style="background-image: url('images/hero3.jpg');">
+                    <div class="slide-content">
+                        <span style="background: var(--success); color: #fff; padding: 5px 15px; border-radius: 20px; font-weight: bold; margin-bottom: 20px; display: inline-block;">DAILY SAVINGS</span>
+                        <h1>Fresh Grocery</h1>
+                        <p>Delivered within 30 Minutes</p>
+                        <div>
+                            <a href="shop.html?category=Grocery" class="btn btn-primary" style="padding: 15px 40px; border-radius: 50px; font-weight: bold;">ORDER NOW</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <button class="slider-btn prev" onclick="moveSlide(-1)">❮</button>
+            <button class="slider-btn next" onclick="moveSlide(1)">❯</button>
+            <div class="slider-dots" id="slider-dots"></div>
+        </div>
+
+        <!-- Why Choose Us -->
+        <section style="padding: 60px 0; background: var(--bg-color);">
+            <div class="container" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 30px;">
+                <div class="feature-box">
+                    <span class="feature-icon">🚚</span>
+                    <h3>Free Shipping</h3>
+                    <p style="color: var(--text-muted);">On orders above ₹500</p>
+                </div>
+                <div class="feature-box">
+                    <span class="feature-icon">💸</span>
+                    <h3>Easy Returns</h3>
+                    <p style="color: var(--text-muted);">7-day money back guarantee</p>
+                </div>
+                <div class="feature-box">
+                    <span class="feature-icon">🔒</span>
+                    <h3>Secure Payment</h3>
+                    <p style="color: var(--text-muted);">UPI, Cards & COD available</p>
+                </div>
+                <div class="feature-box">
+                    <span class="feature-icon">🎧</span>
+                    <h3>24/7 Support</h3>
+                    <p style="color: var(--text-muted);">Dedicated Indian support team</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Featured Categories -->
+        <section style="padding: 60px 0;">
+            <div class="container">
+                <h2 style="margin-bottom: 30px; text-align: center; position: relative; padding-bottom: 15px;">
+                    Shop By Category
+                    <div style="position: absolute; bottom: 0; left: 50%; transform: translateX(-50%); width: 60px; height: 3px; background: var(--primary-color);"></div>
+                </h2>
+                <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 20px; text-align: center;">
+                    <a href="shop.html?category=Smartphones" style="background: var(--card-bg); padding: 30px; border-radius: 12px; box-shadow: var(--shadow); transition: var(--transition);">
+                        <img src="images/cat-mobile.jpg" style="margin: 0 auto 15px; width: 80px; height: 80px; object-fit: cover; border-radius: 50%;">
+                        <span style="font-weight: 500;">Smartphones</span>
+                    </a>
+                    <a href="shop.html?category=Laptops" style="background: var(--card-bg); padding: 30px; border-radius: 12px; box-shadow: var(--shadow); transition: var(--transition);">
+                        <img src="images/cat-laptop.jpg" style="margin: 0 auto 15px; width: 80px; height: 80px; object-fit: cover; border-radius: 50%;">
+                        <span style="font-weight: 500;">Laptops</span>
+                    </a>
+                    <a href="shop.html?category=Shoes" style="background: var(--card-bg); padding: 30px; border-radius: 12px; box-shadow: var(--shadow); transition: var(--transition);">
+                        <img src="images/cat-shoes.jpg" style="margin: 0 auto 15px; width: 80px; height: 80px; object-fit: cover; border-radius: 50%;">
+                        <span style="font-weight: 500;">Shoes</span>
+                    </a>
+                    <a href="shop.html?category=Grocery" style="background: var(--card-bg); padding: 30px; border-radius: 12px; box-shadow: var(--shadow); transition: var(--transition);">
+                        <img src="images/cat-grocery.jpg" style="margin: 0 auto 15px; width: 80px; height: 80px; object-fit: cover; border-radius: 50%;">
+                        <span style="font-weight: 500;">Grocery</span>
+                    </a>
+                    <a href="shop.html?category=Healthcare" style="background: var(--card-bg); padding: 30px; border-radius: 12px; box-shadow: var(--shadow); transition: var(--transition);">
+                        <img src="images/cat-health.jpg" style="margin: 0 auto 15px; width: 80px; height: 80px; object-fit: cover; border-radius: 50%;">
+                        <span style="font-weight: 500;">Healthcare</span>
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- Special Deal Banner -->
+        <section class="container">
+            <div class="sale-banner">
+                <div>
+                    <h2 style="font-size: 2.5rem; margin-bottom: 10px;">Clearance Sale!</h2>
+                    <p style="font-size: 1.2rem; margin-bottom: 20px;">Get up to 90% off on premium watches</p>
+                    <a href="shop.html" class="btn" style="background: white; color: #ff512f; font-weight: bold; border-radius: 50px; padding: 12px 30px;">HURRY UP</a>
+                </div>
+                <img src="images/titan.jpg" style="width: 250px; height: 250px; object-fit: cover; border-radius: 50%; border: 5px solid white; box-shadow: var(--shadow);">
+            </div>
+        </section>
+
+        <!-- Trending Products Section -->
+        <section style="padding: 60px 0; background: var(--card-bg);">
+            <div class="container">
+                <h2 style="margin-bottom: 30px; text-align: center;">🔥 Trending Products</h2>
+                <div id="trending-products" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 30px;">
+                    <!-- Will be populated by JS -->
+                </div>
+            </div>
+        </section>
+
+        <!-- New Arrivals Section -->
+        <section style="padding: 60px 0;">
+            <div class="container">
+                <h2 style="margin-bottom: 30px; text-align: center;">✨ New Arrivals</h2>
+                <div id="new-arrivals" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 30px;">
+                    <!-- Will be populated by JS -->
+                </div>
+            </div>
+        </section>
+
+        <!-- Best Sellers Section -->
+        <section style="padding: 60px 0; background: var(--bg-color);">
+            <div class="container">
+                <h2 style="margin-bottom: 30px; text-align: center;">⭐ Best Sellers</h2>
+                <div id="best-sellers" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 30px;">
+                    <!-- Will be populated by JS -->
+                </div>
+                <div style="text-align: center; margin-top: 40px;">
+                    <a href="shop.html" class="btn btn-primary" style="padding: 12px 40px; border-radius: 50px;">View All 30+ Products</a>
+                </div>
+            </div>
+        </section>
+
+        <!-- Brand Partners -->
+        <section style="padding: 60px 0; background: var(--bg-color);">
+            <div class="container">
+                <h2 style="margin-bottom: 40px; text-align: center;">Our Brand Partners</h2>
+                <div style="display: flex; justify-content: space-around; align-items: center; flex-wrap: wrap; gap: 40px;">
+                    <img src="https://via.placeholder.com/120x60?text=Samsung" class="brand-logo">
+                    <img src="https://via.placeholder.com/120x60?text=Apple" class="brand-logo">
+                    <img src="https://via.placeholder.com/120x60?text=Boat" class="brand-logo">
+                    <img src="https://via.placeholder.com/120x60?text=Puma" class="brand-logo">
+                    <img src="https://via.placeholder.com/120x60?text=Titan" class="brand-logo">
+                </div>
+            </div>
+        </section>
+
+        <!-- Customer Reviews -->
+        <section style="padding: 60px 0;">
+            <div class="container">
+                <h2 style="margin-bottom: 40px; text-align: center;">What Our Customers Say</h2>
+                <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 30px;">
+                    <div class="review-card">
+                        <div style="color: var(--warning); margin-bottom: 10px;">★★★★★</div>
+                        <p style="margin-bottom: 15px;">"Amazing experience! The delivery was super fast and the product quality is top-notch. Highly recommended."</p>
+                        <h4 style="color: var(--primary-color);">- Rahul Sharma, Delhi</h4>
+                    </div>
+                    <div class="review-card">
+                        <div style="color: var(--warning); margin-bottom: 10px;">★★★★★</div>
+                        <p style="margin-bottom: 15px;">"I bought the OnePlus 13 from here. Got a great discount compared to other platforms. Happy with my purchase!"</p>
+                        <h4 style="color: var(--primary-color);">- Priya Singh, Mumbai</h4>
+                    </div>
+                    <div class="review-card">
+                        <div style="color: var(--warning); margin-bottom: 10px;">★★★★☆</div>
+                        <p style="margin-bottom: 15px;">"The customer support is really helpful. They resolved my query within minutes. Great service!"</p>
+                        <h4 style="color: var(--primary-color);">- Amit Patel, Gujarat</h4>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Newsletter Section -->
+        <section style="padding: 80px 0; background: var(--primary-color); color: white; text-align: center; border-radius: 50px 50px 0 0;">
+            <div class="container">
+                <h2 style="font-size: 2.5rem; margin-bottom: 10px;">Join the ApnaBazaar Family</h2>
+                <p style="font-size: 1.1rem; opacity: 0.9;">Get exclusive deals, early access to sales and more!</p>
+                <div style="margin-top: 30px; display: flex; justify-content: center; gap: 10px; flex-wrap: wrap;">
+                    <input type="email" placeholder="Enter your email" style="padding: 15px 25px; width: 350px; border: none; border-radius: 50px; font-size: 1rem;">
+                    <button class="btn btn-accent" style="padding: 15px 40px; border-radius: 50px; font-weight: bold;">SUBSCRIBE</button>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- JS Scripts -->
+    <script src="js/products.js"></script>
+    <script src="js/main.js"></script>
+    <script>
+        // Populate Products on Home Page
+        document.addEventListener('DOMContentLoaded', () => {
+            const trendingContainer = document.getElementById('trending-products');
+            const newArrivalsContainer = document.getElementById('new-arrivals');
+            const bestSellersContainer = document.getElementById('best-sellers');
+            
+            // Trending (0-8)
+            const trendingItems = products.slice(0, 8); 
+            // New Arrivals (8-16)
+            const newArrivalsItems = products.slice(8, 16);
+            // Best Sellers (16-24)
+            const bestSellersItems = products.slice(16, 24);
+            
+            function createProductCard(product) {
+                return `
+                    <div class="product-card" style="background: var(--card-bg); border: 1px solid var(--border-color); border-radius: 12px; padding: 20px; transition: var(--transition); cursor: pointer; position: relative; overflow: hidden;" onmouseover="this.style.transform='translateY(-10px)'; this.style.boxShadow='0 10px 20px rgba(0,0,0,0.15)'" onmouseout="this.style.transform='translateY(0)'; this.style.boxShadow='var(--shadow)'">
+                        <div style="position: relative; margin-bottom: 15px;">
+                            ${product.badges.map(b => `<span style="position: absolute; top: -5px; left: -5px; background: var(--secondary-color); color: white; font-size: 11px; padding: 4px 10px; border-radius: 4px; z-index: 2; font-weight: bold; box-shadow: 2px 2px 5px rgba(0,0,0,0.1);">${b}</span>`).join(' ')}
+                            <div style="width: 100%; height: 220px; display: flex; align-items: center; justify-content: center; background: white; border-radius: 8px;">
+                                <img src="${product.image}" alt="${product.name}" style="max-width: 100%; max-height: 100%; object-fit: contain;">
+                            </div>
+                        </div>
+                        <h3 style="font-size: 1.1rem; margin: 0 0 10px 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; color: var(--text-color);">${product.name}</h3>
+                        <div style="display: flex; align-items: center; gap: 10px; margin-bottom: 10px;">
+                            <span style="font-weight: 800; font-size: 1.3rem; color: #111;">₹${product.price.toLocaleString('en-IN')}</span>
+                            <span style="text-decoration: line-through; color: var(--text-muted); font-size: 0.95rem;">₹${product.originalPrice.toLocaleString('en-IN')}</span>
+                            <span style="color: var(--success); font-size: 0.9rem; font-weight: bold;">${Math.round((1 - product.price/product.originalPrice) * 100)}% off</span>
+                        </div>
+                        <div style="margin-bottom: 20px; display: flex; align-items: center; gap: 8px;">
+                            <span style="background: var(--success); color: white; padding: 3px 8px; border-radius: 4px; font-size: 0.85rem; font-weight: bold; display: flex; align-items: center; gap: 3px;">
+                                ${product.rating} <span style="font-size: 0.7rem;">★</span>
+                            </span>
+                            <span style="color: var(--text-muted); font-size: 0.85rem;">(${product.reviews.toLocaleString('en-IN')})</span>
+                        </div>
+                        <button class="btn btn-primary" style="width: 100%; padding: 12px; border-radius: 8px; font-weight: bold; text-transform: uppercase; letter-spacing: 0.5px;" onclick="location.href='product.html?id=${product.id}'">Buy Now</button>
+                    </div>
+                `;
+            }
+
+            trendingItems.forEach(product => trendingContainer.innerHTML += createProductCard(product));
+            newArrivalsItems.forEach(product => newArrivalsContainer.innerHTML += createProductCard(product));
+            bestSellersItems.forEach(product => bestSellersContainer.innerHTML += createProductCard(product));
+        });
+    </script>
+</body>
+</html>
